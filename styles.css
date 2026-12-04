@@ -366,6 +366,15 @@ h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.04; font-weight: 800; l
 .doc .group h2 { font-size: 22px; line-height: 1.25; letter-spacing: -.015em; font-weight: 700; margin: 0 0 10px; }
 .doc .group.lead { background: color-mix(in srgb, var(--wash-green) 70%, var(--card)); }
 .doc .group.lead li::marker { color: var(--green-text); }
+.doc .group.lead.tint-purple { background: color-mix(in srgb, var(--wash-purple) 70%, var(--card)); }
+.doc .group.lead.tint-purple li::marker { color: var(--purple); }
+.doc .with-shot { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 24px; align-items: start; }
+.doc .with-shot figure { margin: 0 0 16px; }
+.doc .with-shot img { display: block; width: 100%; height: auto; border-radius: var(--r-tile); }
+@media (max-width: 640px) {
+  .doc .with-shot { grid-template-columns: 1fr; gap: 0; }
+  .doc .with-shot figure { width: min(240px, 70%); margin: 0 auto 18px; }
+}
 .doc p, .doc ul, .doc ol { margin: 0 0 14px; max-width: 68ch; }
 .doc ul, .doc ol { padding-left: 22px; }
 .doc li { margin-bottom: 6px; }
@@ -407,3 +416,6 @@ h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.04; font-weight: 800; l
 @media (max-width: 720px) {
   .shelf-head { flex-direction: column; align-items: flex-start; }
 }
+
+/* Link from a home section to its page */
+.more-link { margin: 18px 0 0; font-size: 17px; font-weight: 600; }
