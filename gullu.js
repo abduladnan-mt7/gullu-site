@@ -25,11 +25,9 @@
   const bubble = document.getElementById("bubble");
   const doit = document.getElementById("doit");
   const reset = document.getElementById("reset");
-  const gullu = document.getElementById("gullu");
-  const pupils = document.getElementById("pupils");
-  if (!grid || !gullu) return;
-
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const slot = document.getElementById("hero-gullu");
+  const gullu = slot && slot.gullu; // the live Gullu from mascot.js
+  if (!grid) return;
   const marks = PHOTOS.map(() => "none");
   let done = false;
 
@@ -91,34 +89,19 @@
 
   let lastLine = "";
   function say(html, mood) {
-    if (html !== lastLine) { bubble.innerHTML = html; lastLine = html; }
+    if (html !== lastLine) {
+      const first = !lastLine;
+      bubble.innerHTML = html; lastLine = html;
+      if (!first) { bubble.classList.remove("say"); void bubble.offsetWidth; bubble.classList.add("say"); }
+    }
     setMood(mood);
   }
 
-  function setMood(mood) {
-    if (gullu.dataset.mood === mood) return;
-    gullu.dataset.mood = mood;
-    if (still) return;
-    gullu.classList.remove("hop", "hop-small");
-    void gullu.getBoundingClientRect(); // restart the animation
-    gullu.classList.add(mood === "cheer" ? "hop" : "hop-small");
-  }
-  gullu.addEventListener("animationend", (e) => {
-    if (e.animationName === "g-hop" || e.animationName === "g-hop-small") gullu.classList.remove("hop", "hop-small");
-  });
+  function setMood(mood) { if (gullu) gullu.setMood(mood); }
 
-  // Gullu looks at the photo you tap, as he looks toward a card being dragged in the app.
-  function look(target) {
-    if (!pupils || still) return;
-    const g = gullu.getBoundingClientRect();
-    const t = target.getBoundingClientRect();
-    const dx = t.left + t.width / 2 - (g.left + g.width / 2);
-    const dy = t.top + t.height / 2 - (g.top + g.height * 0.48);
-    const len = Math.hypot(dx, dy) || 1;
-    pupils.style.transform = `translate(${((dx / len) * 2.8).toFixed(2)}px, ${((dy / len) * 2.2).toFixed(2)}px)`;
-    clearTimeout(look.t);
-    look.t = setTimeout(() => { pupils.style.transform = ""; }, 2200);
-  }
+  // Gullu looks at the photo you tap and gives a small nod: he noticed, nothing more.
+  // The big hop is saved for Do It, the one real outcome on this page.
+  function look(target) { if (gullu) { gullu.lookAt(target); gullu.nod(); } }
 
   function tap(i) {
     if (done) return;
@@ -169,4 +152,31 @@
   });
 
   render();
+})();
+
+// The screenshot shelf: previous and next buttons, for anyone without a trackpad or touch.
+(() => {
+  "use strict";
+  const shelf = document.querySelector(".shelf");
+  const nav = document.querySelector(".shelf-nav");
+  if (!shelf || !nav) return;
+  const [prev, next] = nav.querySelectorAll("button");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const update = () => {
+    const max = shelf.scrollWidth - shelf.clientWidth;
+    nav.hidden = max <= 4;
+    prev.disabled = shelf.scrollLeft <= 4;
+    next.disabled = shelf.scrollLeft >= max - 4;
+  };
+  nav.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-dir]");
+    if (!b) return;
+    const fig = shelf.querySelector("figure");
+    const step = fig ? fig.getBoundingClientRect().width + 16 : shelf.clientWidth * 0.8;
+    const n = Math.max(1, Math.floor((shelf.clientWidth - 64) / step));
+    shelf.scrollBy({ left: Number(b.dataset.dir) * step * n, behavior: still ? "auto" : "smooth" });
+  });
+  shelf.addEventListener("scroll", update, { passive: true });
+  addEventListener("resize", update);
+  update();
 })();

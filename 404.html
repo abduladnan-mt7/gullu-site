@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Page not found · Gullu</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="stylesheet" href="/styles.css">
+<script src="/mascot.js" defer></script>
 </head>
 <body>
 <header class="bar">
@@ -22,7 +23,7 @@
 </header>
 <main class="lost">
   <div>
-    <img class="gullu" src="/img/gullu.svg" alt="" width="150" height="158">
+    <div class="gullu-slot" data-mood="idle" data-greet data-poke="giggle"><img src="/img/gullu.svg" alt="" width="150" height="158"></div>
     <h1>There's no page here.</h1>
     <p>The link may be old or mistyped. Everything about Gullu is on these three pages.</p>
     <p><a class="button" href="/">Go to Gullu's home page</a></p>

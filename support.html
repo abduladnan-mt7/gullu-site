@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Help, FAQ and Contact | Gullu: Photo Cleaner &amp; Vault</title>
 <meta name="description" content="Help with Gullu: Photo Cleaner &amp; Vault for iPhone and iPad: questions and answers, Private folders, purchases and contact.">
@@ -17,6 +17,7 @@
 <meta property="og:description" content="Help with Gullu: Photo Cleaner &amp; Vault for iPhone and iPad: questions and answers, Private folders, purchases and contact.">
 <meta property="og:image" content="https://gullu.mt7.io/img/social.png">
 <link rel="stylesheet" href="styles.css">
+<script src="mascot.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -32,7 +33,7 @@
 </header>
 <main id="main" class="doc">
   <div class="doc-head">
-    <img class="gullu" src="img/gullu.svg" alt="" width="88" height="92">
+    <div class="gullu-slot" data-mood="idle" data-poke="giggle" data-sleep="60"><img src="img/gullu.svg" alt="" width="88" height="92"></div>
     <div>
       <h1>Support</h1>
       <p>Gullu: Photo Cleaner &amp; Vault</p>
@@ -255,6 +256,10 @@
 </main>
 <footer class="foot">
   <div class="wrap">
+    <div class="foot-top">
+      <a class="foot-brand" href="./"><img src="apple-touch-icon.png" alt="" width="44" height="44"><span><b>Gullu: Photo Cleaner &amp; Vault</b>For iPhone and iPad</span></a>
+      <a class="button small" href="https://apps.apple.com/app/id6837622913">Get Gullu</a>
+    </div>
     <div class="foot-grid">
       <nav aria-label="Footer">
         <a href="./">Gullu</a>

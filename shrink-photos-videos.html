@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Shrink photos and videos on iPhone, keep the details | Gullu</title>
 <meta name="description" content="Gullu makes smaller HEIC and HEVC copies of big photos and videos and keeps their date, place, camera details, albums and favorites. Originals wait in Review.">
@@ -21,6 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="apple-itunes-app" content="app-id=6837622913">
 <link rel="stylesheet" href="styles.css">
+<script src="mascot.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -34,20 +35,23 @@
     </nav>
   </div>
 </header>
-<main id="main" class="doc">
-  <div class="doc-head">
-    <img class="gullu" src="img/gullu.svg" alt="" width="88" height="92">
+<main id="main">
+<section class="panel wash-green page-hero" aria-labelledby="page-title">
+  <div class="wrap">
+    <div class="gullu-slot page-gullu" data-mood="tidy" data-poke="squeeze"><img src="img/gullu.svg" alt="" width="156" height="164"></div>
     <div>
-      <h1>Shrink photos and videos, keep the details</h1>
-      <p>Shrink, in Gullu for iPhone and iPad</p>
+      <h1 id="page-title">Shrink photos and videos, keep the details</h1>
+      <p class="sub">Shrink, in Gullu for iPhone and iPad</p>
+      <p class="intro">Big photos and videos are often the quickest space to win back. Gullu makes smaller copies without losing what makes them yours, and nothing is thrown away until you say so.</p>
     </div>
   </div>
-  <p class="intro">Big photos and videos are often the quickest space to win back. Gullu makes smaller copies without losing what makes them yours, and nothing is thrown away until you say so.</p>
+</section>
+<div class="doc">
 
   <section class="group lead" aria-labelledby="short">
     <h2 id="short">What Shrink keeps</h2>
     <p>Gullu saves a smaller copy of a photo (HEIC) or a video (HEVC) with the same:</p>
-    <ul>
+    <ul class="checks">
       <li>capture date and location</li>
       <li>camera details</li>
       <li>albums, favorite and hidden status</li>
@@ -72,7 +76,7 @@
 
   <section class="group" aria-labelledby="not">
     <h2 id="not">What isn&rsquo;t copied</h2>
-    <ul>
+    <ul class="nopes">
       <li>Names of people, and captions or keywords you typed in Photos.</li>
       <li>Live Photos aren&rsquo;t shrunk, because a copy would lose the motion. Home &rsaquo; More ideas can turn them into stills instead.</li>
     </ul>
@@ -102,9 +106,14 @@
     <p><a class="button" href="https://apps.apple.com/app/id6837622913">Get Gullu on the App Store</a></p>
     <p>Free to try: everything works until Gullu has freed 5 GB for you, and shrinks count. Needs iOS 18 or iPadOS 18. Gullu also keeps <a href="private-photos.html">private photos behind your own code</a>; more answers are on the <a href="support.html">Support</a> page.</p>
   </section>
+</div>
 </main>
 <footer class="foot">
   <div class="wrap">
+    <div class="foot-top">
+      <a class="foot-brand" href="./"><img src="apple-touch-icon.png" alt="" width="44" height="44"><span><b>Gullu: Photo Cleaner &amp; Vault</b>For iPhone and iPad</span></a>
+      <a class="button small" href="https://apps.apple.com/app/id6837622913">Get Gullu</a>
+    </div>
     <div class="foot-grid">
       <nav aria-label="Footer">
         <a href="./">Gullu</a>

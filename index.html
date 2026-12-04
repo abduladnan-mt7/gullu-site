@@ -87,6 +87,7 @@
 }
 </script>
 <link rel="stylesheet" href="styles.css">
+<script src="mascot.js" defer></script>
 <script src="gullu.js" defer></script>
 </head>
 <body>
@@ -105,7 +106,7 @@
 
 <main id="main">
 
-<section class="hero washed wash-blue" aria-labelledby="hero-title">
+<section class="panel wash-blue hero" aria-labelledby="hero-title">
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <div class="app-name"><img src="apple-touch-icon.png" alt="" width="52" height="52"><span><b>Gullu: Photo Cleaner &amp; Vault</b>For iPhone and iPad</span></div>
@@ -118,48 +119,10 @@
     </div>
 
     <div class="stage" id="demo">
-      <div class="says">
-        <svg class="gullu" id="gullu" viewBox="0 0 200 210" data-mood="idle" aria-hidden="true" focusable="false">
-          <ellipse class="g-shadow" cx="100" cy="197" rx="56" ry="6"/>
-          <g class="g-rig"><g class="g-figure">
-            <g class="g-breath">
-              <g class="arms-up">
-                <g class="arm-l"><ellipse class="ink" cx="32" cy="96" rx="12" ry="24" transform="rotate(-34 32 96)"/></g>
-                <g class="arm-r"><ellipse class="ink" cx="168" cy="96" rx="12" ry="24" transform="rotate(34 168 96)"/></g>
-              </g>
-              <circle class="ink" cx="58" cy="62" r="22"/>
-              <g class="ear-r"><circle class="ink" cx="142" cy="62" r="22"/></g>
-              <path class="ink" d="M100 50C150 50 176 92 178 140C180 172 168 187 140 187L60 187C32 187 20 172 22 140C24 92 50 50 100 50Z"/>
-              <ellipse class="cream" cx="100" cy="108" rx="60" ry="44" transform="rotate(-3 100 108)"/>
-              <ellipse class="ink" cx="76" cy="103" rx="18" ry="14" transform="rotate(-22 76 103)"/>
-              <ellipse class="ink" cx="124" cy="103" rx="18" ry="14" transform="rotate(22 124 103)"/>
-              <g class="fx-blush"><ellipse class="blush" cx="57" cy="124" rx="8" ry="4"/><ellipse class="blush" cx="143" cy="124" rx="8" ry="4"/></g>
-              <g class="g-eyes">
-                <g class="eyes-open">
-                  <circle class="white" cx="77" cy="101" r="7.2"/><circle class="white" cx="123" cy="101" r="7.2"/>
-                  <g class="pupils" id="pupils">
-                    <circle class="ink" cx="77" cy="101.5" r="3.9"/><circle class="ink" cx="123" cy="101.5" r="3.9"/>
-                    <circle class="white" cx="78.6" cy="99.6" r="1.3"/><circle class="white" cx="124.6" cy="99.6" r="1.3"/>
-                  </g>
-                </g>
-                <path class="eyes-happy stroke-white" d="M70 104Q77 95 84 104M116 104Q123 95 130 104"/>
-                <path class="eyes-squint stroke-white" d="M71 97L82 102L71 107M129 97L118 102L129 107"/>
-              </g>
-              <path class="mouth-smile stroke-ink" d="M92 122Q100 130 108 122"/>
-              <g class="mouth-grin"><path class="mouth-dark" d="M90 119Q100 136 110 119Z"/><ellipse class="tongue" cx="100" cy="128.5" rx="5" ry="2.6"/></g>
-            </g>
-            <g class="g-spark"><path class="spark" transform="translate(171 44)" d="M0-12C1.6-2.4 2.4-1.6 12 0C2.4 1.6 1.6 2.4 0 12C-1.6 2.4-2.4 1.6-12 0C-2.4-1.6-1.6-2.4 0-12Z"/></g>
-            <g class="fx-stars">
-              <path class="spark" transform="translate(30 60) scale(.6)" d="M0-12C1.6-2.4 2.4-1.6 12 0C2.4 1.6 1.6 2.4 0 12C-1.6 2.4-2.4 1.6-12 0C-2.4-1.6-1.6-2.4 0-12Z"/>
-              <path class="spark" transform="translate(178 110) scale(.5)" d="M0-12C1.6-2.4 2.4-1.6 12 0C2.4 1.6 1.6 2.4 0 12C-1.6 2.4-2.4 1.6-12 0C-2.4-1.6-1.6-2.4 0-12Z"/>
-              <path class="spark" transform="translate(24 128) scale(.45)" d="M0-12C1.6-2.4 2.4-1.6 12 0C2.4 1.6 1.6 2.4 0 12C-1.6 2.4-2.4 1.6-12 0C-2.4-1.6-1.6-2.4 0-12Z"/>
-            </g>
-            <path class="fx-ticks ticks" d="M36 40L42 48M50 30L52 40M24 54L33 57"/>
-          </g></g>
-        </svg>
+      <div class="host">
+        <div class="gullu-slot hero-gullu" id="hero-gullu" data-mood="idle" data-greet data-sleep="45" data-poke="giggle"><img src="img/gullu.svg" alt="" width="200" height="210"></div>
         <p class="bubble" id="bubble" aria-live="polite">Tap a photo once to shrink it, twice to delete it.</p>
       </div>
-
       <div class="card select">
         <div class="select-head">
           <h2 id="select-title">Select</h2>
@@ -167,7 +130,7 @@
         </div>
         <p class="tally" id="tally"><span class="hint">Nothing marked yet.</span></p>
         <div class="grid" id="grid" role="group" aria-labelledby="select-title">
-          <noscript><p style="padding:16px">This demo runs in your browser. Everything else on this page works as is.</p></noscript>
+          <noscript><p class="noscript-note">This demo runs in your browser. Everything else on this page works as is.</p></noscript>
         </div>
         <button class="button" type="button" id="doit" disabled>Do It</button>
         <p class="demo-note">A demo with sample photos. In Gullu, deletes go through one iOS confirmation and wait 30 days in Recently Deleted.</p>
@@ -176,7 +139,7 @@
   </div>
 </section>
 
-<section class="band washed wash-orange" aria-labelledby="ok-title">
+<section class="panel wash-orange" aria-labelledby="ok-title">
   <div class="wrap split">
     <div>
       <h2 id="ok-title">Nothing goes without your OK.</h2>
@@ -196,8 +159,14 @@
 <section class="band" aria-labelledby="inside-title">
   <div class="wrap">
     <div class="shelf-head">
-      <h2 id="inside-title">Inside Gullu.</h2>
-      <p>Photos is where you look at your pictures. Gullu is where you look after them.</p>
+      <div>
+        <h2 id="inside-title">Inside Gullu.</h2>
+        <p>Photos is where you look at your pictures. Gullu is where you look after them.</p>
+      </div>
+      <div class="shelf-nav" hidden>
+        <button type="button" class="round" data-dir="-1" aria-label="Previous screenshots"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 6 9l5 5"/></svg></button>
+        <button type="button" class="round" data-dir="1" aria-label="Next screenshots"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l5 5-5 5"/></svg></button>
+      </div>
     </div>
     <div class="shelf" tabindex="0" aria-label="Screenshots of Gullu on iPhone">
       <figure><img src="img/shots/01-free-up-space.webp" width="540" height="1173" loading="lazy" alt="Free up space on your iPhone. See what fills your library, biggest first."></figure>
@@ -211,7 +180,7 @@
   </div>
 </section>
 
-<section class="band washed wash-purple" aria-labelledby="private-title">
+<section class="panel wash-purple" aria-labelledby="private-title">
   <div class="wrap split flip">
     <div>
       <h2 id="private-title">Private photos, behind your own code.</h2>
@@ -233,36 +202,35 @@
   <div class="wrap">
     <h2 id="promise-title">Private by design.</h2>
     <p class="lede">Gullu has no servers and never connects to us. From Apple, we only hear that a plan was bought.</p>
-    <div class="nots card">
-      <div><strong>No account</strong><span>Nothing to sign up for</span></div>
-      <div><strong>No ads</strong><span>None in the app</span></div>
-      <div><strong>No tracking</strong><span>No analytics, no SDKs</span></div>
-      <div><strong>No uploads</strong><span>Photos stay on your device</span></div>
-      <div><strong>No servers</strong><span>Nothing to connect to</span></div>
-    </div>
+    <ul class="nots card">
+      <li><span class="icon i-blue"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="6.2" r="2.9"/><path d="M3.6 15.4c.9-2.9 3-4.4 5.4-4.4s4.5 1.5 5.4 4.4"/></svg></span><strong>No account</strong><span>Nothing to sign up for</span></li>
+      <li><span class="icon i-orange"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.3v3.4h2.4l4.6 3.3V4L5.4 7.3H3Z"/><path d="M12.6 6.6a3.3 3.3 0 0 1 0 4.8"/><path d="M2.5 2.5l13 13"/></svg></span><strong>No ads</strong><span>None in the app</span></li>
+      <li><span class="icon i-purple"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9s2.6-5 7-5 7 5 7 5-2.6 5-7 5-7-5-7-5Z"/><circle cx="9" cy="9" r="2.2"/><path d="M3 15 15 3"/></svg></span><strong>No tracking</strong><span>No analytics, no SDKs</span></li>
+      <li><span class="icon i-green"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 14h7.6a3 3 0 0 0 .5-6A4.4 4.4 0 0 0 5 8.6 2.7 2.7 0 0 0 5.2 14Z"/><path d="M2.5 2.5l13 13"/></svg></span><strong>No uploads</strong><span>Photos stay on your device</span></li>
+      <li><span class="icon i-gray"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3" width="11" height="5" rx="1.5"/><rect x="3.5" y="10" width="11" height="5" rx="1.5"/><path d="M2.5 2.5l13 13"/></svg></span><strong>No servers</strong><span>Nothing to connect to</span></li>
+    </ul>
     <p class="more"><a href="privacy.html">Read the Privacy Policy</a></p>
   </div>
 </section>
 
-<section class="band try-wrap" aria-labelledby="try-title">
+<section class="band pricing" aria-labelledby="try-title">
   <div class="wrap">
     <h2 id="try-title">Try everything, free.</h2>
-    <div class="card try">
-      <div class="try-head">
-        <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3.5" y="9" width="17" height="4" rx="1"/><path d="M5 13v7h14v-7M12 9v11M12 9c-1.5-3.5-5.5-4-5.5-1.5S10 9 12 9Zm0 0c1.5-3.5 5.5-4 5.5-1.5S14 9 12 9Z"/></svg></span>
-        <div>
-          <h3>Free to try: 5 GB of 5 GB left</h3>
-          <p>Everything works until Gullu has freed 5 GB for you. Deletes and shrinks count.</p>
-        </div>
+    <div class="card free">
+      <span class="icon"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="6.6" width="12.4" height="3" rx=".8"/><path d="M4 9.6v5.4h10V9.6M9 6.6V15M9 6.6c-1.1-2.6-4.1-3-4.1-1.1S7.5 6.6 9 6.6Zm0 0c1.1-2.6 4.1-3 4.1-1.1S10.5 6.6 9 6.6Z"/></svg></span>
+      <div>
+        <h3>Free to try: 5 GB of 5 GB left</h3>
+        <p>Everything works until Gullu has freed 5 GB for you. Deletes and shrinks count.</p>
       </div>
       <div class="meter" role="img" aria-label="5 GB of 5 GB left"><i></i></div>
-      <ul class="plans" aria-label="Gullu Pro plans">
-        <li><span class="plan"><b>Gullu Pro Yearly</b><span>Every feature on all your devices</span></span><b class="price">$59.99 a year</b></li>
-        <li><span class="plan"><b>Gullu Pro Monthly</b><span>Every feature, billed monthly</span></span><b class="price">$9.99 a month</b></li>
-        <li><span class="plan"><b>Gullu Pro Lifetime</b><span>Every feature, pay once</span></span><b class="price">$99.99 once</b></li>
-      </ul>
-      <p class="fine">No trial to remember to cancel. Undo, Keep and taking your photos out of Private are always free. Yearly and Lifetime work with Family Sharing. A Mac version is coming later, included with the same purchase. Prices are in US dollars; the App Store shows yours in your currency.</p>
     </div>
+    <ul class="plans" aria-label="Gullu Pro plans">
+      <li><b class="name">Gullu Pro Yearly</b><span class="amount">$59.99</span><span class="per">a year</span><span class="note">Every feature on all your devices</span><span class="chip">Family Sharing</span></li>
+      <li><b class="name">Gullu Pro Monthly</b><span class="amount">$9.99</span><span class="per">a month</span><span class="note">Every feature, billed monthly</span></li>
+      <li><b class="name">Gullu Pro Lifetime</b><span class="amount">$99.99</span><span class="per">once</span><span class="note">Every feature, pay once</span><span class="chip">Family Sharing</span></li>
+    </ul>
+    <p class="fine">No trial to remember to cancel. Undo, Keep and taking your photos out of Private are always free. Yearly and Lifetime work with Family Sharing. A Mac version is coming later, included with the same purchase. Prices are in US dollars; the App Store shows yours in your currency.</p>
+    <p class="cta"><a class="button" href="https://apps.apple.com/app/id6837622913">Get Gullu on the App Store</a></p>
   </div>
 </section>
 
@@ -270,6 +238,10 @@
 
 <footer class="foot">
   <div class="wrap">
+    <div class="foot-top">
+      <a class="foot-brand" href="./"><img src="apple-touch-icon.png" alt="" width="44" height="44"><span><b>Gullu: Photo Cleaner &amp; Vault</b>For iPhone and iPad</span></a>
+      <a class="button small" href="https://apps.apple.com/app/id6837622913">Get Gullu</a>
+    </div>
     <div class="foot-grid">
       <nav aria-label="Footer">
         <a href="private-photos.html">Private photos</a>
