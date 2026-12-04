@@ -339,7 +339,10 @@ h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.04; font-weight: 800; l
 .meter i { display: block; height: 100%; width: 100%; background: var(--green); border-radius: inherit; }
 .plans { list-style: none; margin: 0; padding: 0; border-top: .5px solid var(--hairline); }
 .plans li { display: flex; justify-content: space-between; gap: 12px; padding: 13px 0; border-bottom: .5px solid var(--hairline); }
-.plans li span { color: var(--secondary); font-size: 15px; text-align: right; }
+.plans li { align-items: center; }
+.plans .plan { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.plans .plan span { color: var(--secondary); font-size: 15px; }
+.plans .price { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .try .fine { color: var(--secondary); font-size: 15px; margin: 16px 0 0; }
 .try-wrap h2 { text-align: center; margin-bottom: 32px; }
 

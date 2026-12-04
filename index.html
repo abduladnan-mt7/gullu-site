@@ -23,6 +23,68 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="apple-itunes-app" content="app-id=6837622913">
+<meta name="robots" content="max-image-preview:large">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://gullu.mt7.io/#website",
+      "url": "https://gullu.mt7.io/",
+      "name": "Gullu",
+      "alternateName": ["Gullu: Photo Cleaner & Vault", "Gullu app"],
+      "inLanguage": "en",
+      "publisher": { "@id": "https://gullu.mt7.io/#developer" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://gullu.mt7.io/#developer",
+      "name": "Abdul Adnan",
+      "email": "support@mt7.in"
+    },
+    {
+      "@type": "MobileApplication",
+      "@id": "https://gullu.mt7.io/#app",
+      "name": "Gullu: Photo Cleaner & Vault",
+      "alternateName": "Gullu",
+      "description": "Gullu frees up space on your iPhone and iPad, keeps your library tidy and locks private photos with your own code. Everything happens on your device: no account, no ads, no tracking, no uploads.",
+      "url": "https://gullu.mt7.io/",
+      "image": "https://gullu.mt7.io/img/icon-512.png",
+      "applicationCategory": "UtilitiesApplication",
+      "applicationSubCategory": "Photo & Video",
+      "operatingSystem": "iOS 18.0 or later, iPadOS 18.0 or later",
+      "softwareVersion": "1.0",
+      "inLanguage": "en",
+      "installUrl": "https://apps.apple.com/app/id6837622913",
+      "sameAs": ["https://apps.apple.com/app/id6837622913"],
+      "author": { "@id": "https://gullu.mt7.io/#developer" },
+      "publisher": { "@id": "https://gullu.mt7.io/#developer" },
+      "offers": [
+        { "@type": "Offer", "name": "Gullu, free to try until it has freed 5 GB", "price": "0", "priceCurrency": "USD", "url": "https://gullu.mt7.io/#try-title" },
+        { "@type": "Offer", "name": "Gullu Pro Monthly", "price": "9.99", "priceCurrency": "USD", "url": "https://gullu.mt7.io/#try-title" },
+        { "@type": "Offer", "name": "Gullu Pro Yearly", "price": "59.99", "priceCurrency": "USD", "url": "https://gullu.mt7.io/#try-title" },
+        { "@type": "Offer", "name": "Gullu Pro Lifetime", "price": "99.99", "priceCurrency": "USD", "url": "https://gullu.mt7.io/#try-title" }
+      ],
+      "featureList": [
+        "Finds copies, look-alikes, big videos, old screenshots and blurry shots",
+        "Shrinks photos and videos (HEIC and HEVC) and keeps their date, place, albums and favorites",
+        "Tap once to shrink, twice to delete, then Do It once; deletes wait 30 days in Recently Deleted",
+        "Private folders with their own code, encrypted on your device and out of iCloud Photos",
+        "On-device search for things, text, places, dates and sizes in your photos",
+        "No account, no ads, no tracking, no uploads"
+      ],
+      "screenshot": [
+        "https://gullu.mt7.io/img/shots/01-free-up-space.webp",
+        "https://gullu.mt7.io/img/shots/02-tap-to-mark.webp",
+        "https://gullu.mt7.io/img/shots/03-your-ok.webp",
+        "https://gullu.mt7.io/img/shots/04-search.webp",
+        "https://gullu.mt7.io/img/shots/05-private.webp"
+      ]
+    }
+  ]
+}
+</script>
 <link rel="stylesheet" href="styles.css">
 <script src="gullu.js" defer></script>
 </head>
@@ -104,7 +166,7 @@
         </div>
         <p class="tally" id="tally"><span class="hint">Nothing marked yet.</span></p>
         <div class="grid" id="grid" role="group" aria-labelledby="select-title">
-          <noscript><p style="padding:16px">Turn on JavaScript to try marking photos.</p></noscript>
+          <noscript><p style="padding:16px">This demo runs in your browser. Everything else on this page works as is.</p></noscript>
         </div>
         <button class="button" type="button" id="doit" disabled>Do It</button>
         <p class="demo-note">A demo with sample photos. In Gullu, deletes go through one iOS confirmation and wait 30 days in Recently Deleted.</p>
@@ -192,11 +254,11 @@
       </div>
       <div class="meter" role="img" aria-label="5 GB of 5 GB left"><i></i></div>
       <ul class="plans" aria-label="Gullu Pro plans">
-        <li><b>Gullu Pro Yearly</b><span>Every feature on all your devices</span></li>
-        <li><b>Gullu Pro Monthly</b><span>Every feature, billed monthly</span></li>
-        <li><b>Gullu Pro Lifetime</b><span>Every feature, pay once</span></li>
+        <li><span class="plan"><b>Gullu Pro Yearly</b><span>Every feature on all your devices</span></span><b class="price">$59.99 a year</b></li>
+        <li><span class="plan"><b>Gullu Pro Monthly</b><span>Every feature, billed monthly</span></span><b class="price">$9.99 a month</b></li>
+        <li><span class="plan"><b>Gullu Pro Lifetime</b><span>Every feature, pay once</span></span><b class="price">$99.99 once</b></li>
       </ul>
-      <p class="fine">No trial to remember to cancel. Undo, Keep and taking your photos out of Private are always free. Yearly and Lifetime work with Family Sharing. A Mac version is coming later, included with the same purchase.</p>
+      <p class="fine">No trial to remember to cancel. Undo, Keep and taking your photos out of Private are always free. Yearly and Lifetime work with Family Sharing. A Mac version is coming later, included with the same purchase. Prices are in US dollars; the App Store shows yours in your currency.</p>
     </div>
   </div>
 </section>
